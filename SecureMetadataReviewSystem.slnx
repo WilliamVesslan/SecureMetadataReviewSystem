@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="SecureMetadataReviewSystem.Tests/SecureMetadataReviewSystem.Tests.csproj" />
+  <Project Path="SecureMetadataReviewSystem/SecureMetadataReviewSystem.csproj" />
+</Solution>

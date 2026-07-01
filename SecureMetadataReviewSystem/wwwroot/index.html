@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Secure Metadata Review System</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <body>
+        <section class="panel">
+            <h2>Inloggning</h2>
+
+            <label for="loginEmail">E-post</label>
+            <input id="loginEmail" type="email" value="admin@localhost">
+
+            <label for="loginPassword">Lösenord</label>
+            <input id="loginPassword" type="password" value="BytDetta!12345">
+
+            <button id="loginButton">Logga in</button>
+            <button id="logoutButton">Logga ut</button>
+
+            <p id="loginStatus">Inte inloggad</p>
+            <p id="currentUserInfo">Ingen användarinformation hämtad</p>
+        </section>
+
+        <h1>Secure Metadata Review System</h1>
+
+        <p>Säker granskning och hantering av bibliografisk metadata.</p>
+
+        <section>
+            <h2>Alla poster</h2>
+
+            <label for="records-search">Sök titel eller författare</label>
+
+            <input id="records-search" type="search" placeholder="Till exempel Strindberg eller Röda rummet">
+
+            <button id="load-records-button" type="button">
+                Visa alla poster
+            </button>
+
+            <div id="records-list"></div>
+        </section>
+
+        <section>
+            <h2>Hämta befintlig post</h2>
+
+            <label for="record-id">Post-ID</label>
+
+            <input id="record-id" type="number" min="1" placeholder="Till exempel 12">
+
+            <button id="load-record-button" type="button">
+                Hämta post
+            </button>
+
+            <p id="load-record-message"></p>
+        </section>
+
+        <form id="record-form">
+            <h2>Skapa metadataärende</h2>
+
+            <label for="raw-text">Råtext</label>
+
+            <textarea id="raw-text" rows="10" required></textarea>
+
+            <label for="created-by">Skapad av</label>
+
+            <input id="created-by" type="text" value="reviewer1" required>
+
+            <button type="submit">
+                Analysera metadata
+            </button>
+        </form>
+
+        <p id="message"></p>
+
+        <section id="result" hidden>
+            <h2>Resultat</h2>
+
+            <div id="record-summary"></div>
+
+            <p id="review-progress"></p>
+            <p id="record-status"></p>
+
+            <div id="security-review-section" hidden>
+                <p class="warning">
+                    Posten innehåller instruktionsliknande text och måste
+                    säkerhetsgranskas innan den kan godkännas.
+                </p>
+
+                <button id="security-review-button" type="button">
+                    Markera som säkerhetsgranskad
+                </button>
+
+                <p id="security-review-message"></p>
+            </div>
+
+            <p id="security-status" hidden></p>
+
+            <button id="approve-button" type="button">
+                Godkänn post
+            </button>
+
+            <p id="approve-message"></p>
+
+            <button id="export-button" type="button">
+                Exportera JSON
+            </button>
+
+            <pre id="export-output"></pre>
+
+            <h3>Auditlogg</h3>
+
+            <button id="audit-button" type="button">
+                Visa auditlogg
+            </button>
+
+            <div id="audit-log"></div>
+
+            <h3>Metadatafält</h3>
+
+            <div id="metadata-fields"></div>
+        </section>
+
+        <script type="module" src="js/app.js"></script>
+    </body>
+
+</html>

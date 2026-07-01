@@ -1,0 +1,6 @@
+@SecureMetadataReviewSystem_HostAddress = http://localhost:5143
+
+GET {{SecureMetadataReviewSystem_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
